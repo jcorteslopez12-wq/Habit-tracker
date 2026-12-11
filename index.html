@@ -18,7 +18,6 @@
       --box-bg: #ffffff;
       --text-habit: #494246;
       --text-footer: #6b4955;
-      --habit-col: 148px;
     }
 
     * {
@@ -27,41 +26,44 @@
       padding: 0;
     }
 
-    body {
+    html, body {
+      width: 100%;
       background: transparent;
+      overflow-x: hidden;
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    body {
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 10px;
-      font-family: 'Roboto Mono', monospace;
+      padding: 4px;
     }
 
     .tracker-frame {
       width: 100%;
-      max-width: 520px;
+      max-width: 480px;
     }
 
-    /* Encabezado superior sin imágenes */
     .title-band {
       background-color: var(--cream-banner);
       width: 100%;
-      height: 38px;
+      height: 32px;
       display: flex;
       align-items: center;
-      padding: 0 18px;
-      margin-bottom: 8px;
+      padding: 0 14px;
+      margin-bottom: 6px;
     }
 
     .title-band h1 {
       font-family: 'Quicksand', sans-serif;
-      font-size: 1.35rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--pink-accent);
       letter-spacing: -0.2px;
       line-height: 1;
     }
 
-    /* Tabla principal alineada con grilla única */
     .tracker-board {
       width: 100%;
       background-color: var(--box-bg);
@@ -69,16 +71,17 @@
       overflow: hidden;
     }
 
+    /* Proporción flexible para que nunca se corte en columnas estrechas */
     .days-row,
     .habit-row {
       display: grid;
-      grid-template-columns: var(--habit-col) repeat(7, minmax(0, 1fr));
+      grid-template-columns: 35% repeat(7, 1fr);
       align-items: center;
     }
 
     .days-row {
       border-bottom: 1.5px solid var(--pink-border);
-      min-height: 32px;
+      min-height: 28px;
       background-color: var(--box-bg);
     }
 
@@ -90,7 +93,7 @@
     .day-label {
       text-align: center;
       font-family: 'Quicksand', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--pink-accent);
       line-height: 1;
@@ -101,26 +104,27 @@
     .day-label.is-today {
       color: var(--pink-deep);
       background-color: var(--pink-soft);
-      border-radius: 5px;
+      border-radius: 4px;
       margin: 0 2px;
     }
 
     .habit-row {
-      min-height: 42px;
+      min-height: 34px;
     }
 
     .habit-name-cell {
       height: 100%;
       display: flex;
       align-items: center;
-      padding: 6px 9px;
+      padding: 4px 7px;
       border-right: 1.5px solid var(--pink-border);
       font-family: 'Roboto Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 500;
-      line-height: 1.25;
+      line-height: 1.2;
       color: var(--text-habit);
       outline: none;
+      word-break: break-word;
     }
 
     .habit-name-cell:hover,
@@ -133,26 +137,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px 2px;
+      padding: 2px 1px;
     }
 
     .habit-checkbox {
       appearance: none;
       -webkit-appearance: none;
-      width: 19px;
-      height: 19px;
-      border-radius: 5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
       border: 1.5px solid var(--pink-border);
       background-color: #ffffff;
       cursor: pointer;
       position: relative;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .habit-checkbox:hover {
       border-color: var(--pink-deep);
       background-color: var(--pink-soft);
-      transform: scale(1.05);
     }
 
     .habit-checkbox:checked {
@@ -163,24 +166,23 @@
     .habit-checkbox:checked::after {
       content: '';
       position: absolute;
-      left: 5px;
-      top: 1.8px;
-      width: 4.5px;
-      height: 8px;
+      left: 4px;
+      top: 1px;
+      width: 4px;
+      height: 7px;
       border: solid #ffffff;
-      border-width: 0 2px 2px 0;
+      border-width: 0 1.8px 1.8px 0;
       transform: rotate(45deg);
     }
 
-    /* Franja inferior integrada */
     .bottom-strip {
       background-color: var(--pink-footer);
       border-top: 1.5px solid var(--pink-border);
-      padding: 7px 10px;
+      padding: 6px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -192,13 +194,13 @@
 
     .nav-btn {
       font-family: 'Roboto Mono', monospace;
-      font-size: 0.66rem;
+      font-size: 0.6rem;
       font-weight: 600;
       color: var(--pink-deep);
       background-color: #ffffff;
       border: 1px solid var(--pink-border);
-      border-radius: 5px;
-      padding: 2px 6px;
+      border-radius: 4px;
+      padding: 1px 5px;
       cursor: pointer;
       line-height: 1.25;
     }
@@ -210,7 +212,7 @@
     }
 
     .week-range {
-      font-size: 0.64rem;
+      font-size: 0.58rem;
       font-weight: 600;
       color: var(--text-footer);
       margin-left: 2px;
@@ -219,12 +221,12 @@
     .progress-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .progress-bar-bg {
-      width: 78px;
-      height: 8px;
+      width: 56px;
+      height: 7px;
       background-color: #ffffff;
       border: 1px solid var(--pink-border);
       border-radius: 999px;
@@ -240,34 +242,10 @@
     }
 
     .progress-text {
-      font-size: 0.66rem;
+      font-size: 0.6rem;
       font-weight: 700;
       color: var(--text-footer);
       white-space: nowrap;
-    }
-
-    @media (max-width: 460px) {
-      :root {
-        --habit-col: 118px;
-      }
-
-      .title-band h1 {
-        font-size: 1.15rem;
-      }
-
-      .habit-name-cell {
-        font-size: 0.6rem;
-        padding: 5px 6px;
-      }
-
-      .habit-checkbox {
-        width: 17px;
-        height: 17px;
-      }
-
-      .progress-bar-bg {
-        width: 58px;
-      }
     }
   </style>
 </head>
