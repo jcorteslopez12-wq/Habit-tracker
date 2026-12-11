@@ -12,12 +12,13 @@
       --cream-banner: #faebd2;
       --pink-border: #f3bfd0;
       --pink-accent: #ef9bb8;
-      --pink-deep: #e37d9f;
+      --pink-deep: #e2789b;
       --pink-footer: #f7c5d6;
-      --pink-soft: #fff4f8;
+      --pink-soft: #fff3f7;
       --box-bg: #ffffff;
-      --text-habit: #4a4347;
-      --text-muted: #9b8890;
+      --text-habit: #494246;
+      --text-footer: #6b4955;
+      --habit-col: 148px;
     }
 
     * {
@@ -31,372 +32,281 @@
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      min-height: 100vh;
-      padding: 14px;
+      padding: 10px;
       font-family: 'Roboto Mono', monospace;
     }
 
-    .sheet-wrapper {
-      position: relative;
+    .tracker-frame {
       width: 100%;
-      max-width: 560px;
-      padding-top: 12px;
-      padding-right: 14px;
+      max-width: 520px;
     }
 
-    /* Encabezado crema + título + sticker */
-    .top-header {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      min-height: 54px;
-    }
-
+    /* Encabezado superior sin imágenes */
     .title-band {
       background-color: var(--cream-banner);
-      width: 84%;
-      height: 40px;
+      width: 100%;
+      height: 38px;
       display: flex;
       align-items: center;
-      padding-left: 34px;
-      border-radius: 2px;
+      padding: 0 18px;
+      margin-bottom: 8px;
     }
 
     .title-band h1 {
       font-family: 'Quicksand', sans-serif;
-      font-size: 1.55rem;
+      font-size: 1.35rem;
       font-weight: 700;
       color: var(--pink-accent);
-      letter-spacing: -0.3px;
+      letter-spacing: -0.2px;
       line-height: 1;
     }
 
-    .sticker-badge {
-      position: relative;
-      z-index: 3;
-      margin-left: -46px;
-      margin-top: -6px;
-      width: 78px;
-      height: 74px;
+    /* Tabla principal alineada con grilla única */
+    .tracker-board {
+      width: 100%;
+      background-color: var(--box-bg);
+      border: 1.5px solid var(--pink-border);
+      overflow: hidden;
+    }
+
+    .days-row,
+    .habit-row {
+      display: grid;
+      grid-template-columns: var(--habit-col) repeat(7, minmax(0, 1fr));
+      align-items: center;
+    }
+
+    .days-row {
+      border-bottom: 1.5px solid var(--pink-border);
+      min-height: 32px;
+      background-color: var(--box-bg);
+    }
+
+    .days-spacer {
+      height: 100%;
+      border-right: 1.5px solid var(--pink-border);
+    }
+
+    .day-label {
+      text-align: center;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--pink-accent);
+      line-height: 1;
+      padding: 3px 0;
+      user-select: none;
+    }
+
+    .day-label.is-today {
+      color: var(--pink-deep);
+      background-color: var(--pink-soft);
+      border-radius: 5px;
+      margin: 0 2px;
+    }
+
+    .habit-row {
+      min-height: 42px;
+    }
+
+    .habit-name-cell {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 6px 9px;
+      border-right: 1.5px solid var(--pink-border);
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--text-habit);
+      outline: none;
+    }
+
+    .habit-name-cell:hover,
+    .habit-name-cell:focus {
+      background-color: var(--pink-soft);
+    }
+
+    .day-check-cell {
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      padding: 4px 2px;
     }
 
-    .sticker-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 3px 6px rgba(227, 125, 159, 0.25));
-    }
-
-    /* Barra de días M T W T F S S */
-    .days-bar-outer {
-      position: relative;
-      z-index: 2;
-      background-color: var(--box-bg);
-      border: 1.5px solid var(--pink-border);
-      width: calc(100% + 14px);
-      margin-left: -4px;
-      padding: 8px 12px 8px 34%;
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-      align-items: center;
-    }
-
-    .day-letter {
-      text-align: center;
-      font-family: 'Quicksand', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--pink-accent);
-      padding: 2px 0;
-      border-radius: 6px;
-      transition: all 0.2s ease;
-    }
-
-    .day-letter.is-today {
-      background-color: var(--pink-soft);
-      color: var(--pink-deep);
-      box-shadow: inset 0 0 0 1px var(--pink-border);
-    }
-
-    /* Cuerpo principal con hábitos (izquierda) y cuadrícula (derecha) */
-    .main-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 33% 67%;
-      background-color: var(--box-bg);
-      border-left: 1.5px solid var(--pink-border);
-      border-right: 1.5px solid var(--pink-border);
-      border-bottom: 1.5px solid var(--pink-border);
-      min-height: 255px;
-    }
-
-    .habits-column {
-      border-right: 1.5px solid var(--pink-border);
-      padding: 14px 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-around;
-      gap: 8px;
-    }
-
-    .habit-item {
-      font-family: 'Roboto Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 500;
-      line-height: 1.35;
-      color: var(--text-habit);
-      padding: 4px 5px;
-      border-radius: 6px;
-      outline: none;
-      transition: background-color 0.2s ease;
-      word-break: break-word;
-    }
-
-    .habit-item:hover,
-    .habit-item:focus {
-      background-color: var(--pink-soft);
-    }
-
-    .checks-column {
-      padding: 14px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-around;
-      gap: 8px;
-    }
-
-    .check-row {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-      align-items: center;
-      justify-items: center;
-    }
-
-    .habit-check {
+    .habit-checkbox {
       appearance: none;
       -webkit-appearance: none;
-      width: 21px;
-      height: 21px;
-      border-radius: 6px;
+      width: 19px;
+      height: 19px;
+      border-radius: 5px;
       border: 1.5px solid var(--pink-border);
-      background-color: #fffdfd;
+      background-color: #ffffff;
       cursor: pointer;
       position: relative;
-      transition: all 0.18s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .habit-check:hover {
+    .habit-checkbox:hover {
       border-color: var(--pink-deep);
       background-color: var(--pink-soft);
-      transform: scale(1.06);
+      transform: scale(1.05);
     }
 
-    .habit-check:checked {
+    .habit-checkbox:checked {
       background-color: var(--pink-deep);
       border-color: var(--pink-deep);
     }
 
-    .habit-check:checked::after {
+    .habit-checkbox:checked::after {
       content: '';
       position: absolute;
-      left: 6px;
-      top: 2.5px;
-      width: 5px;
-      height: 9px;
+      left: 5px;
+      top: 1.8px;
+      width: 4.5px;
+      height: 8px;
       border: solid #ffffff;
-      border-width: 0 2.2px 2.2px 0;
+      border-width: 0 2px 2px 0;
       transform: rotate(45deg);
     }
 
-    /* Franja rosa inferior con progreso y navegación semanal */
-    .bottom-bar {
-      position: relative;
-      width: calc(100% + 14px);
-      margin-left: 0;
+    /* Franja inferior integrada */
+    .bottom-strip {
       background-color: var(--pink-footer);
-      border: 1.5px solid var(--pink-border);
-      border-top: none;
-      padding: 8px 12px;
+      border-top: 1.5px solid var(--pink-border);
+      padding: 7px 10px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .week-nav {
+    .nav-group {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
-    .week-btn {
+    .nav-btn {
       font-family: 'Roboto Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       font-weight: 600;
-      background: #ffffff;
       color: var(--pink-deep);
+      background-color: #ffffff;
       border: 1px solid var(--pink-border);
-      border-radius: 6px;
-      padding: 2px 7px;
+      border-radius: 5px;
+      padding: 2px 6px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      line-height: 1.25;
     }
 
-    .week-btn:hover {
-      background: var(--pink-deep);
+    .nav-btn:hover {
+      background-color: var(--pink-deep);
       color: #ffffff;
       border-color: var(--pink-deep);
     }
 
-    .week-dates {
-      font-size: 0.68rem;
+    .week-range {
+      font-size: 0.64rem;
       font-weight: 600;
-      color: #6d4c58;
-      margin-left: 3px;
+      color: var(--text-footer);
+      margin-left: 2px;
     }
 
-    .progress-box {
+    .progress-group {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-left: auto;
+      gap: 6px;
     }
 
-    .progress-track {
-      width: 96px;
-      height: 9px;
-      background: #ffffff;
+    .progress-bar-bg {
+      width: 78px;
+      height: 8px;
+      background-color: #ffffff;
+      border: 1px solid var(--pink-border);
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid var(--pink-border);
     }
 
-    .progress-fill {
+    .progress-bar-fill {
       height: 100%;
       width: 0%;
-      background: var(--pink-deep);
+      background-color: var(--pink-deep);
       border-radius: 999px;
-      transition: width 0.3s ease;
+      transition: width 0.25s ease;
     }
 
-    .progress-label {
-      font-size: 0.7rem;
+    .progress-text {
+      font-size: 0.66rem;
       font-weight: 700;
-      color: #6d4c58;
-      min-width: 72px;
-      text-align: right;
+      color: var(--text-footer);
+      white-space: nowrap;
     }
 
-    /* Decoración secundaria opcional en esquina inferior */
-    .corner-accent {
-      position: fixed;
-      right: 12px;
-      bottom: 10px;
-      width: 54px;
-      height: 54px;
-      opacity: 0.88;
-      pointer-events: none;
-    }
+    @media (max-width: 460px) {
+      :root {
+        --habit-col: 118px;
+      }
 
-    .corner-accent img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    @media (max-width: 480px) {
       .title-band h1 {
-        font-size: 1.25rem;
+        font-size: 1.15rem;
       }
 
-      .title-band {
-        padding-left: 18px;
+      .habit-name-cell {
+        font-size: 0.6rem;
+        padding: 5px 6px;
       }
 
-      .sticker-badge {
-        width: 64px;
-        height: 62px;
-        margin-left: -36px;
+      .habit-checkbox {
+        width: 17px;
+        height: 17px;
       }
 
-      .days-bar-outer {
-        padding-left: 34%;
-      }
-
-      .habit-item {
-        font-size: 0.64rem;
-      }
-
-      .habit-check {
-        width: 18px;
-        height: 18px;
+      .progress-bar-bg {
+        width: 58px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="sheet-wrapper">
-    <div class="top-header">
-      <div class="title-band">
-        <h1>Habit tracker</h1>
-      </div>
-      <div class="sticker-badge">
-        <img
-          src="https://i.supaimg.com/79a22cf1-0a83-47a3-a131-9512191789e7/6f9ad34d-3a8c-4ca6-aa4d-3145c505d912.png"
-          alt="Sticker"
-          onerror="this.src='https://i.supaimg.com/79a22cf1-0a83-47a3-a131-9512191789e7/a5f4c02b-a2de-4ad8-a6a6-4be801543698.png'; this.onerror=null;"
-        />
-      </div>
+  <div class="tracker-frame">
+    <div class="title-band">
+      <h1>Habit tracker</h1>
     </div>
 
-    <div class="days-bar-outer" id="days-header">
-      <span class="day-letter" data-day="0">M</span>
-      <span class="day-letter" data-day="1">T</span>
-      <span class="day-letter" data-day="2">W</span>
-      <span class="day-letter" data-day="3">T</span>
-      <span class="day-letter" data-day="4">F</span>
-      <span class="day-letter" data-day="5">S</span>
-      <span class="day-letter" data-day="6">S</span>
-    </div>
-
-    <div class="main-grid">
-      <div class="habits-column" id="habits-column"></div>
-      <div class="checks-column" id="checks-column"></div>
-    </div>
-
-    <div class="bottom-bar">
-      <div class="week-nav">
-        <button class="week-btn" id="prev-week" title="Previous week">&lt;</button>
-        <button class="week-btn" id="today-btn" title="Current week">Today</button>
-        <button class="week-btn" id="next-week" title="Next week">&gt;</button>
-        <span class="week-dates" id="week-dates"></span>
+    <div class="tracker-board">
+      <div class="days-row" id="days-row">
+        <div class="days-spacer"></div>
+        <div class="day-label" data-day="0">M</div>
+        <div class="day-label" data-day="1">T</div>
+        <div class="day-label" data-day="2">W</div>
+        <div class="day-label" data-day="3">T</div>
+        <div class="day-label" data-day="4">F</div>
+        <div class="day-label" data-day="5">S</div>
+        <div class="day-label" data-day="6">S</div>
       </div>
 
-      <div class="progress-box">
-        <div class="progress-track">
-          <div class="progress-fill" id="progress-fill"></div>
+      <div id="rows-container"></div>
+
+      <div class="bottom-strip">
+        <div class="nav-group">
+          <button class="nav-btn" id="prev-week" title="Previous week">&lt;</button>
+          <button class="nav-btn" id="today-week" title="Current week">Today</button>
+          <button class="nav-btn" id="next-week" title="Next week">&gt;</button>
+          <span class="week-range" id="week-range"></span>
         </div>
-        <span class="progress-label" id="progress-label">0% (0/35)</span>
+
+        <div class="progress-group">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+          <span class="progress-text" id="progress-text">0% (0/35)</span>
+        </div>
       </div>
     </div>
-  </div>
-
-  <div class="corner-accent">
-    <img
-      src="https://i.supaimg.com/79a22cf1-0a83-47a3-a131-9512191789e7/a5f4c02b-a2de-4ad8-a6a6-4be801543698.png"
-      alt="Accent"
-      onerror="this.parentElement.style.display='none';"
-    />
   </div>
 
   <script>
@@ -408,7 +318,7 @@
       "♡Hobby time 1hr~"
     ];
 
-    const STORAGE_NAMES_KEY = "notion_pink_tracker_habits_v1";
+    const HABITS_STORAGE_KEY = "notion_habit_tracker_names_v3";
     let currentMonday = getMonday(new Date());
 
     function getMonday(date) {
@@ -420,22 +330,22 @@
       return d;
     }
 
-    function formatLocalDateKey(date) {
+    function formatKeyDate(date) {
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, "0");
       const day = String(date.getDate()).padStart(2, "0");
       return `${y}-${m}-${day}`;
     }
 
-    function getWeekStorageKey(monday) {
-      return `notion_pink_tracker_week_${formatLocalDateKey(monday)}`;
+    function getWeekKey(monday) {
+      return `notion_habit_tracker_week_v3_${formatKeyDate(monday)}`;
     }
 
     function loadHabits() {
-      const saved = localStorage.getItem(STORAGE_NAMES_KEY);
-      if (!saved) return [...HABITS];
       try {
-        const parsed = JSON.parse(saved);
+        const raw = localStorage.getItem(HABITS_STORAGE_KEY);
+        if (!raw) return [...HABITS];
+        const parsed = JSON.parse(raw);
         return Array.isArray(parsed) && parsed.length === 5 ? parsed : [...HABITS];
       } catch {
         return [...HABITS];
@@ -443,125 +353,124 @@
     }
 
     function saveHabits(list) {
-      localStorage.setItem(STORAGE_NAMES_KEY, JSON.stringify(list));
+      localStorage.setItem(HABITS_STORAGE_KEY, JSON.stringify(list));
     }
 
-    function loadWeekChecks(monday) {
-      const raw = localStorage.getItem(getWeekStorageKey(monday));
-      if (!raw) {
-        return Array.from({ length: 5 }, () => Array(7).fill(false));
-      }
+    function loadWeekMatrix(monday) {
       try {
+        const raw = localStorage.getItem(getWeekKey(monday));
+        if (!raw) return Array.from({ length: 5 }, () => Array(7).fill(false));
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length === 5) {
-          return parsed.map(row =>
-            Array.isArray(row) && row.length === 7 ? row.map(Boolean) : Array(7).fill(false)
+          return parsed.map(r =>
+            Array.isArray(r) && r.length === 7 ? r.map(Boolean) : Array(7).fill(false)
           );
         }
       } catch {}
       return Array.from({ length: 5 }, () => Array(7).fill(false));
     }
 
-    function saveWeekChecks(monday, matrix) {
-      localStorage.setItem(getWeekStorageKey(monday), JSON.stringify(matrix));
-      updateProgress(matrix);
+    function saveWeekMatrix(monday, matrix) {
+      localStorage.setItem(getWeekKey(monday), JSON.stringify(matrix));
+      renderProgress(matrix);
     }
 
-    function updateProgress(matrix) {
+    function renderProgress(matrix) {
       const total = 35;
-      const done = matrix.flat().filter(Boolean).length;
-      const pct = Math.round((done / total) * 100);
+      const checked = matrix.flat().filter(Boolean).length;
+      const pct = Math.round((checked / total) * 100);
       document.getElementById("progress-fill").style.width = `${pct}%`;
-      document.getElementById("progress-label").textContent = `${pct}% (${done}/${total})`;
+      document.getElementById("progress-text").textContent = `${pct}% (${checked}/${total})`;
     }
 
-    function updateWeekHeader() {
+    function renderWeekHeader() {
       const sunday = new Date(currentMonday);
       sunday.setDate(currentMonday.getDate() + 6);
 
       const opts = { day: "2-digit", month: "short" };
-      const startText = currentMonday.toLocaleDateString("en-US", opts);
-      const endText = sunday.toLocaleDateString("en-US", opts);
-      document.getElementById("week-dates").textContent = `${startText} - ${endText}`;
+      const startStr = currentMonday.toLocaleDateString("en-US", opts);
+      const endStr = sunday.toLocaleDateString("en-US", opts);
+      document.getElementById("week-range").textContent = `${startStr}–${endStr}`;
 
       const todayMonday = getMonday(new Date());
-      const isSameWeek = todayMonday.getTime() === currentMonday.getTime();
+      const isCurrentWeek = todayMonday.getTime() === currentMonday.getTime();
       const todayIdx = (new Date().getDay() + 6) % 7;
 
-      document.querySelectorAll("#days-header .day-letter").forEach(el => {
+      document.querySelectorAll("#days-row .day-label").forEach(el => {
         const idx = Number(el.dataset.day);
-        el.classList.toggle("is-today", isSameWeek && idx === todayIdx);
+        el.classList.toggle("is-today", isCurrentWeek && idx === todayIdx);
       });
     }
 
-    function render() {
-      updateWeekHeader();
+    function renderBoard() {
+      renderWeekHeader();
       const habits = loadHabits();
-      const checks = loadWeekChecks(currentMonday);
-
-      const habitsCol = document.getElementById("habits-column");
-      const checksCol = document.getElementById("checks-column");
-      habitsCol.innerHTML = "";
-      checksCol.innerHTML = "";
+      const matrix = loadWeekMatrix(currentMonday);
+      const container = document.getElementById("rows-container");
+      container.innerHTML = "";
 
       habits.forEach((habitText, rIdx) => {
-        const habitEl = document.createElement("div");
-        habitEl.className = "habit-item";
-        habitEl.contentEditable = "true";
-        habitEl.textContent = habitText;
-        habitEl.addEventListener("blur", () => {
-          const currentList = loadHabits();
-          const cleaned = habitEl.textContent.trim();
-          currentList[rIdx] = cleaned || HABITS[rIdx];
-          habitEl.textContent = currentList[rIdx];
-          saveHabits(currentList);
+        const row = document.createElement("div");
+        row.className = "habit-row";
+
+        const nameCell = document.createElement("div");
+        nameCell.className = "habit-name-cell";
+        nameCell.contentEditable = "true";
+        nameCell.textContent = habitText;
+        nameCell.addEventListener("blur", () => {
+          const updated = loadHabits();
+          const val = nameCell.textContent.trim();
+          updated[rIdx] = val || HABITS[rIdx];
+          nameCell.textContent = updated[rIdx];
+          saveHabits(updated);
         });
-        habitEl.addEventListener("keydown", e => {
+        nameCell.addEventListener("keydown", e => {
           if (e.key === "Enter") {
             e.preventDefault();
-            habitEl.blur();
+            nameCell.blur();
           }
         });
-        habitsCol.appendChild(habitEl);
-
-        const rowEl = document.createElement("div");
-        rowEl.className = "check-row";
+        row.appendChild(nameCell);
 
         for (let cIdx = 0; cIdx < 7; cIdx++) {
-          const box = document.createElement("input");
-          box.type = "checkbox";
-          box.className = "habit-check";
-          box.checked = Boolean(checks[rIdx][cIdx]);
-          box.setAttribute("aria-label", `${habits[rIdx]} day ${cIdx + 1}`);
-          box.addEventListener("change", () => {
-            checks[rIdx][cIdx] = box.checked;
-            saveWeekChecks(currentMonday, checks);
+          const cell = document.createElement("div");
+          cell.className = "day-check-cell";
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.className = "habit-checkbox";
+          checkbox.checked = Boolean(matrix[rIdx][cIdx]);
+          checkbox.addEventListener("change", () => {
+            matrix[rIdx][cIdx] = checkbox.checked;
+            saveWeekMatrix(currentMonday, matrix);
           });
-          rowEl.appendChild(box);
+
+          cell.appendChild(checkbox);
+          row.appendChild(cell);
         }
 
-        checksCol.appendChild(rowEl);
+        container.appendChild(row);
       });
 
-      updateProgress(checks);
+      renderProgress(matrix);
     }
 
     document.getElementById("prev-week").addEventListener("click", () => {
       currentMonday.setDate(currentMonday.getDate() - 7);
-      render();
+      renderBoard();
     });
 
     document.getElementById("next-week").addEventListener("click", () => {
       currentMonday.setDate(currentMonday.getDate() + 7);
-      render();
+      renderBoard();
     });
 
-    document.getElementById("today-btn").addEventListener("click", () => {
+    document.getElementById("today-week").addEventListener("click", () => {
       currentMonday = getMonday(new Date());
-      render();
+      renderBoard();
     });
 
-    render();
+    renderBoard();
   </script>
 </body>
 </html>
